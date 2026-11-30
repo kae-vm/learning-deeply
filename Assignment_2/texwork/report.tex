@@ -79,6 +79,11 @@ Also, something about the reconstructed images and how they compare to the origi
 \subsection{Comparison}
 
 \section{Sequence Modelling}
+generate images creates all possible operators in the mnist style
+to padded chars right pads to 3 digits
+create data makes it in the form of ``n1(2-pad)o1n2(2-pad)'' along with the mnist image stack and returns it
+create data section creates all options of [1-99](+/-)[1-99] using the above function
+
 \subsection{Generalisation vs. Memorisation}
 \subsection{Image-to-Text}
 \subsection{Text-to-Image}
