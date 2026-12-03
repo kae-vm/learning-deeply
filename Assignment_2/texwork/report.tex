@@ -3,91 +3,18 @@
 \usepackage{graphicx}
 
 \begin{document}
-\begin{center}
-{\LARGE\bfseries
-Introduction to Deep Learning:\\
-\vspace{0.1cm}
-
-Assignment 2
-}
-\vspace{0.3cm}
-
-{\large
-Sanna Plomp, Martina Carminati, Keval Mehta
-}
-\vspace{0.2cm}
-
-{\large
-\today
-}
-\end{center}
+\input{sections/0_title.tex}
 \section{Generative Models}
-\subsection{Dataset Selection and Preprocessing}
-
-\paragraph{Dataset} The dataset that will be used in this report is from \href{https://www.kaggle.com/datasets/gpiosenka/butterfly-images40-species}{Kaggle}. The dataset consists of 13594 RGB images of butterflies and moths, of which 12594 are used for training, 500 for validation, and 500 for testing. Every set is partioned into 100 subdirectories, one for each species of butterfly or moth. [are the classes balanced, approximately?] The images are all in ${224 \times 224 \times 3}$ jpg format, with one folder per species. [is there a lot of noise or variation in the dataset?]
-
-The butterflies' images contain bright colors, very different patterns that vary by species, and also several different poses (e.g., open wings from above, closed wings seen from the side, etc.). Also the backgrounds show natural elements such as leaves or flowers that can be very diverse too, so there is quite some noise in our dataset. To give an idea of what images we are dealing with, we can look at 4 randomly selected examples from the training set, as shown in Figure \ref{fig:train_examples}.
-
-\begin{figure}[htb]
-\centering	
-\includegraphics[width=0.95\textwidth]{pics/train_examples.png}
-\caption{Sample Images from the Training Set}
-\label{fig:train_examples}
-\end{figure}
-
-\paragraph{Preprocessing} For the purpose of this report, the ${224 \times 224 \times 3}$ jpg images will be resized to ${64 \times 64 \times 3}$. We rescaled pixels to [0, 1] for the CAE and VAE (because they use a sigmoid output function) and to [-1, 1] for the GAN (because it uses a tanh output function). For all tasks, we used a DataLoader with a batch size of 64, that shuffles the images at each epoch. Even if class labels are available they are ignored, because Generative Models are unsupervised. 
-
-\subsection{Convolutional Autoencoder}
-
-After adjusting the provided code of the convolutional autoencoder to work with the butterfly dataset, we trained the model for 25 epochs. The training loss over the epochs is shown in Figure \ref{fig:cae_loss}. After 12 epochs, the loss seems to plateau, indicating that the model has learned the features of the dataset and is no longer improving. The final training loss after 25 epochs is 0.5516.
-
-\begin{figure}[htb]
-\centering	
-\includegraphics[width=0.95\textwidth]{pics/cae_training_loss.png}
-\caption{Training Loss of the Convolutional Autoencoder}
-\label{fig:cae_loss}
-\end{figure}
-
-\subsection{Variational Autoencoder}
-
-After adjusting the provided code of the variational autoencoder to work with the butterfly dataset, we trained the model for 25 epochs. The training loss over the epochs is shown in Figure \ref{fig:vae_loss}. The final training loss after 25 epochs is 7032.8228.
-
-\begin{figure}[htb]
-\centering	
-\includegraphics[width=0.95\textwidth]{pics/vae_training_loss.png}
-\caption{Training Loss of the Variational Autoencoder}
-\label{fig:vae_loss}
-\end{figure}
-
-Something about the generated images shown in Figure \ref{fig:vae_generated} and how they compare to the original images. 
-
-\begin{figure}[htb]
-\centering	
-\includegraphics[width=0.95\textwidth]{pics/vae_generated_epoch25.png}
-\caption{Generated Images from the Variational Autoencoder}
-\label{fig:vae_generated}
-\end{figure}
-
-Also, something about the reconstructed images and how they compare to the original images, as shown in Figure \ref{fig:vae_reconstructed}. Also, something about the latent space and how it can be used for generating new images.
-
-\begin{figure}[htb]
-\centering	
-\includegraphics[width=0.95\textwidth]{pics/vae_reconstructions_test.png}
-\caption{Reconstructed Images from the Variational Autoencoder}
-\label{fig:vae_reconstructed}
-\end{figure}
-
-\subsection{Generative Adversarial Network}
-\subsection{Comparison}
-
+\input{sections/1.1_dataset.tex}
+\input{sections/1.2_cae.tex}
+\input{sections/1.3_vae.tex}
+\input{sections/1.4_gan.tex}
+\input{sections/1.5_comparison.tex}
 \section{Sequence Modelling}
-generate images creates all possible operators in the mnist style
-to padded chars right pads to 3 digits
-create data makes it in the form of ``n1(2-pad)o1n2(2-pad)'' along with the mnist image stack and returns it
-create data section creates all options of [1-99](+/-)[1-99] using the above function
+\input{sections/2.1_seq.tex}
+\input{sections/2.2_gen_vs_mem.tex}
+\input{sections/2.3_i2t.tex}
+\input{sections/2.4_t2i.tex}
+\input{sections/2.5_architectures.tex}
 
-\subsection{Generalisation vs. Memorisation}
-\subsection{Image-to-Text}
-\subsection{Text-to-Image}
-\subsection{Multi-Layer Architectures}
 \end{document}
