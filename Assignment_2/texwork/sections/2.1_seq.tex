@@ -1,4 +1,25 @@
-generate images creates all possible operators in the mnist style
-to padded chars right pads to 3 digits
-create data makes it in the form of ``n1(2-pad)o1n2(2-pad)'' along with the mnist image stack and returns it
-create data section creates all options of [1-99](+/-)[1-99] using the above function
+\subsection{Examine functions, and Text-to-Text}
+\paragraph{Helper Functions}
+\begin{description}
+\item[\texttt{generate\_images}] procedurally generates possible operators i.e. `+', `-' in the MNIST style, which is the dataset of numbers drawn in 28 \(\times\) 28 pixels.
+
+\item[\texttt{to\_padded\_chars}] right-pads the function input, as we have fixed-length inputs (5 characters) and outputs (3 characters).
+
+\item[\texttt{create\_data}] makes all combinations of inputs, outputs, and operands up to a defined highest integer. An example input string should follow the regex:
+\begin{center}
+	\verb|^(?=.{5}$)\d{1,2}[+-]\d{1,2}[ ]*$|
+\end{center}
+and an example output string should follow the regex:
+\begin{center}
+	\verb|^(?=.{3}$)-{0,1}\d{1,3}[ ]*$|
+\end{center}
+along with the MNIST image stack and returns it and the following section creates all possible tuples of \((x_1, o, x_2)\) from \((0, -, 0)\) up to \((99, +, 99)\), i.e. [0-99](+/-)[0-99], with their evaluated answer.
+
+\item[\texttt{encode\_labels/decode\_labels}] go back and forth from one-hot encoding the text queries or answers, so LSTM can process them.
+\end{description}
+\subsubsection{Text-to-Text RNN}
+goes from a x text query as defined earlier of fixed length 5, and returns one of fixed length 3. encoder lstm takes in one-hot encoded sequence of shape(batch, 5, vocabsize), and the decoder produces a sequence of hidden states typical of lstms and rnns. the linear layer creates a logit of each unique character. 
+
+(batch,5,vocabsize) gets processed step by step into the context vector h\_n. then reshaped into (batch, 3, hidden\_size) to get passed into all three output vectors. which are then decoded, passed through a linear layer to create logits, and returned.
+
+i made small changes: increased learning rate, and made it plateau after some growth.
