@@ -18,8 +18,8 @@ along with the MNIST image stack and returns it and the following section create
 \item[\texttt{encode\_labels/decode\_labels}] go back and forth from one-hot encoding the text queries or answers, so LSTM can process them.
 \end{description}
 \subsubsection{Text-to-Text RNN}
-goes from a x text query as defined earlier of fixed length 5, and returns one of fixed length 3. encoder lstm takes in one-hot encoded sequence of shape(batch, 5, vocabsize), and the decoder produces a sequence of hidden states typical of lstms and rnns. the linear layer creates a logit of each unique character. 
+The text-to-text RNN is designed to take in a \(5\)-length input, and return a \(3\)-length output, both as defined above. The encoder, a Long Short-Term Memory (LSTM) function, takes in a batch of inputs, one-hot encoded over the vocabulary (consisting of all the digits, operators, and blank spaces), and each input is processed token-by-token, and encoded into a context vector \verb|h_n|.
 
-(batch,5,vocabsize) gets processed step by step into the context vector h\_n. then reshaped into (batch, 3, hidden\_size) to get passed into all three output vectors. which are then decoded, passed through a linear layer to create logits, and returned.
+This context vector is then reshaped and fed three times into the decoder, which produces a sequence of hidden states. The linear layer creates a logit for each vocabulary item, from which a prediction can be obtained using \texttt{argmax}.
 
-i made small changes: increased learning rate, and made it plateau after some growth.
+While training this model, it was taking many epochs to reach a test accuracy of 90+\%, so I increased the learning rate to \(3 \times 10^{-3}\). As this would make the performance unstable, I added a plateauing factor after some growth stabilises.
