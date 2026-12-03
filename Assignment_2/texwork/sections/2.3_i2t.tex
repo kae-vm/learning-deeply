@@ -1,1 +1,6 @@
 \subsection{Image-to-Text}
+The image-to-text model is a modified version of the previous text-to-text model, but slightly altered in order to take in image inputs. Instead of a \(5\)-length string, this takes in \(5\) images of \(28\times28\) pixels, greyscale, hence in one channel. They are all digits from the MNIST dataset.
+
+As they are now images, a series of three CNNs is set up to process each image individually and condense it into a vector, which is then passed through a linear layer to achieve the hidden size (definitionally, \(256\)).
+
+The encoder is now an LSTM that takes in the sequence of the \(5\) image embeddings, and creates context vectors \verb|h_n| and \verb|c_n|. The forward passes takes into account all \(5\) images. This is repeated thrice, once for each output token, and passed through the linear layer to create logits, from which, as before, \texttt{argmax} can be used to find the prediction. A test accuracy of \(90.22\%\) was achieved after 40 epochs.

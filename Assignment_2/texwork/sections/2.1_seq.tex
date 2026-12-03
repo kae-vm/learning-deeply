@@ -13,7 +13,14 @@ and an example output string should follow the regex:
 \begin{center}
 	\verb|^(?=.{3}$)-{0,1}\d{1,3}[ ]*$|
 \end{center}
-along with the MNIST image stack and returns it and the following section creates all possible tuples of \((x_1, o, x_2)\) from \((0, -, 0)\) up to \((99, +, 99)\), i.e. [0-99](+/-)[0-99], with their evaluated answer.
+along with the MNIST image stack and returns it and the following section creates all possible tuples of \((x_1, o, x_2)\) from \((0, -, 0)\) up to \((99, +, 99)\), i.e. [0-99](+/-)[0-99], with their evaluated answer. An example is shown in Figure \ref{fig:xy_example}.
+
+\begin{figure}[hbt]
+\centering
+\includegraphics[width=0.9\textwidth]{pics/task2_xyimg.png}
+\caption{A sample created \texttt{x\_img} and \texttt{y\_img} pair}
+\label{fig:xy_example}
+\end{figure}
 
 \item[\texttt{encode\_labels/decode\_labels}] go back and forth from one-hot encoding the text queries or answers, so LSTM can process them.
 \end{description}
@@ -22,4 +29,4 @@ The text-to-text RNN is designed to take in a \(5\)-length input, and return a \
 
 This context vector is then reshaped and fed three times into the decoder, which produces a sequence of hidden states. The linear layer creates a logit for each vocabulary item, from which a prediction can be obtained using \texttt{argmax}.
 
-While training this model, it was taking many epochs to reach a test accuracy of 90+\%, so I increased the learning rate to \(3 \times 10^{-3}\). As this would make the performance unstable, I added a plateauing factor after some growth stabilises.
+While training this model, it was taking many epochs to reach a test accuracy of 90+\%, so I increased the learning rate to \(3 \times 10^{-3}\). As this would make the performance unstable, I added a plateauing factor after some growth stabilises. A test accuracy of 96.15\% was achieved after 30 epochs.

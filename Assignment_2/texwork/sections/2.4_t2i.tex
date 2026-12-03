@@ -1,1 +1,13 @@
 \subsection{Text-to-Image}
+An encoder takes in the one-hot encoded text query, and generates context vectors \texttt{h} and \texttt{c}. These are passed through the decoder to obtain a tensor defining the image, which is generated using a function similar to a CNN, except in reverse, reshaped to \(28 \times 28\), and each pixel value is passed through a sigmoid function so it falls in the range \([0, 1]\).
+
+The Adam optimiser was used with a small L2-regularisation, but the learning rate was lowered to \(0\) gradually using \texttt{CosineAnnealingLR}. \texttt{BCELoss} is a natural choice as it compares probabilities i.e. values between \(0\) and \(1\).
+
+A sample generated image is shown in \ref{fig:generated}. It is blurry; this is because BCE on pixels produces an average, which makes an output look less clear than it originally is. There is no clear interpretation to BCE the way there is for test accuracy, but as clear in the image, a \(-10\) can be seen. This is a desired result.
+
+\begin{figure}[hbt]
+\centering
+\includegraphics[width=0.9\textwidth]{pics/task2_generated.png}
+\caption{Generated image from text query}
+\label{fig:generated}
+\end{figure}
