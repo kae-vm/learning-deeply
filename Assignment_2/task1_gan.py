@@ -1,27 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-# Task 1 GAN
-
-Structure:
-1. Load libraries, seed, device
-2. Dataset and Pre-Processing
-3. Helper functions
-4. Training function
-5. GAN architectures and experiments
-   - 5.1 Architecture A (baseline notebook): V1
-   - 5.2 Architecture B (DCGAN kernel 4x4, BatchNorm): V2 (25 ep), V3 (50 ep), V4 (+ label smoothing)
-   - 5.3 Architecture C (DCGAN kernel 4x4, BatchNorm, label smoothing, depth generator): V5
-   - 5.4 Architecture D (DCGAN kernel 4x4, BatchNorm, label smoothing, channels): V6, V7 (+ smaller lr for discriminator), V8 (+ data agumentation)
-   - 5.5 Final model choice
-6. Latent space exploration
-"""
-
-"""
-###############################################################
-# 1. Load Libraries, Seed and Device (Google Colab)
-###############################################################
-"""
-
 ###############################################################
 # Importing necessary libraries
 ###############################################################
@@ -61,13 +37,6 @@ except ImportError:
 os.makedirs(SAVE_DIR, exist_ok=True)
 print(f"Results are saved in: {os.path.abspath(SAVE_DIR)}")
 
-
-"""
-###############################################################
-# 2. Dataset and Pre-Processing
-###############################################################
-"""
-
 ###############################################################
 # Getting the data
 ###############################################################
@@ -88,6 +57,8 @@ print(f"Number of species (classes): {len(train_raw.classes)}")
 # Inspect one image (just to check)
 img, label = train_raw[99]
 print(f"Check one image: Type: {type(img)}, size (width, height): {img.size}, mode: {img.mode}, species: {train_raw.classes[label]}")
+
+
 
 ###############################################################
 # Exploring the data
@@ -131,15 +102,6 @@ train_loader = DataLoader(train, batch_size=batch_size,
                           pin_memory=True) #transfer batches from CPU to GPU (faster)
 
 print("Dataset loaded successfully.")
-
-"""# 3. Helper functions
-
-- `grid_plot`: plotting function from the notebook (used during training).
-- `plot_training_history`: plot losses and discriminator outputs over the epochs (used during training).
-- `show_grid`: plot grid of generated images (used for the latent space exploration).
-- `save_version`: save weights, losses, and discriminator outputs to results_gan folder.
-
-"""
 
 ###############################################################
 # Plotting function (from notebook)
@@ -237,12 +199,6 @@ def save_version(version, generator, discriminator, history):
     d_loss, g_loss, d_real, d_fake = history
     np.savez(os.path.join(history_dir, f"gan_{version}_history.npz"),
              d_loss=np.array(d_loss), g_loss=np.array(g_loss), d_real=np.array(d_real), d_fake=np.array(d_fake))
-
-"""
-###############################################################
-# 4. Training Function
-############################################################### 
-"""
 
 ###############################################################
 # Training function for GANs (slightly different from notebook)
@@ -350,29 +306,6 @@ def train_gan(generator, discriminator, train_loader, latent_dim, n_epochs=25, l
 latent_dim = 256
 num_filters = 128
 
-"""
-###############################################################
-# 5. GAN Architectures and Experiments
-###############################################################
-
-| Section | Version | GAN | Architecture | Epochs | Label smoothing |
-|---|---|---|---|---|---|
-| 5.1 | V1 | A | Baseline (notebook) | 25 | no |
-| 5.2 | V2 | B | DCGAN (kernel 4, BatchNorm) | 25 | no |
-| 5.2 | V3 | B | DCGAN (kernel 4, BatchNorm) | 50 | no |
-| 5.2 | V4 | B | DCGAN (kernel 4, BatchNorm) | 50 | yes (real label 0.9) |
-| 5.3 | V5 | C | DCGAN + depth generator | 50 | yes (real label 0.9) |
-| 5.4 | V6 | D | DCGAN + channel dimensions | 50 | yes (real label 0.9) |
-| 5.4 | V8 | D | DCGAN + data agumentation | 50 | yes (real label 0.9) |
-| 5.5 | V8 | D | Final model selection |   |  |
-"""
-
-"""
-###############################################################
-## 5.1 GAN A (baseline notebook): V1
-###############################################################
-"""
-
 ###############################################################
 # Decoder (from notebook): 4x4 -> 8x8 -> 16x16 -> 32x32 -> 64x64
 ###############################################################
@@ -472,12 +405,6 @@ save_version('v1', generator_v1, discriminator_v1, (d_loss_v1, g_loss_v1, d_real
 # Improvements:
 # - Kernel size 4 instead of 3: with stride 2, a kernel size divisible by the stride removes the checkerboard pattern.
 # - Add BatchNorm layer: keeps the values flowing through the network in a good range (as in DCGAN).
-
-"""
-###############################################################
-## 5.2 GAN B (kernel 4x4, BatchNorm): V2 (25 ep), V3 (50 ep), V4 (+ label smoothing)
-############################################################### 
-"""
 
 ###############################################################
 # Decoder (kernel = 4x4, add layer = BatchNorm)
@@ -647,12 +574,6 @@ save_version('v4', generator_v4, discriminator_v4, (d_loss_v4, g_loss_v4, d_real
 # - To try and tackle the fact that the discriminator keeps winning, we try to give more depth to the generator in V5.
 # - For both V5, V6, and V7 we keep the V4 training settings (50 epochs, label smoothing 0.9), so that only the architecture changes.
 
-"""
-###############################################################
-## 5.3 GAN C (kernel 4x4, BatchNorm, label smoothing + extra depth): V5
-############################################################### 
-"""
-
 ###############################################################
 # Decoder (kernel = 4x4, BatchNorm, extra 3x3 convolution after each upsampling layer)
 ###############################################################
@@ -737,13 +658,6 @@ save_version('v5', generator_v5, discriminator_v5, (d_loss_v5, g_loss_v5, d_real
 
 # Improvements:
 # - Change strategy: change the channel dimensions instead of the depth (V6).
-
-"""
-###############################################################
-## 5.4 GAN D (kernel 4x4, BatchNorm, label smoothing + changing channels dimension): V6, V8 (data agumentation)
-V7 has been removed, but we kept the last version as V8 to avoid re-training just to change the experiment's label.
-###############################################################
-"""
 
 ###############################################################
 # Decoder with channel dimensions (kernel = 4x4, BatchNorm, channels 512 -> 256 -> 128 -> 64 -> 32)
@@ -912,23 +826,6 @@ save_version('v8', generator_v8, discriminator_v8, (d_loss_v8, g_loss_v8, d_real
 # - Losses and discriminator outputs look similar but slightly better than V6. They are not optimal but stable.
 # - Images look good: about 3 clear butterflies of 9 (blue, orange, striped)
 
-"""
-###############################################################
-## 5.5 Choose best architecture
-
-
-| Section | Version | GAN | Architecture | Epochs | Label smoothing |
-|---|---|---|---|---|---|
-| 5.1 | V1 | A | Baseline (notebook) | 25 | no |
-| 5.2 | V2 | B | DCGAN (kernel 4, BatchNorm) | 25 | no |
-| 5.2 | V3 | B | DCGAN (kernel 4, BatchNorm) | 50 | no |
-| 5.2 | V4 | B | DCGAN (kernel 4, BatchNorm) | 50 | yes (real label 0.9) |
-| 5.3 | V5 | C | DCGAN + depth generator | 50 | yes (real label 0.9) |
-| 5.4 | V6 | D | DCGAN + channel dimensions | 50 | yes (real label 0.9) |
-| 5.4 | V8 | D | DCGAN + data agumentation | 50 | yes (real label 0.9) |
-###############################################################
-"""
-
 ###############################################################
 # Final generator used for the latent space exploration
 ###############################################################
@@ -941,18 +838,6 @@ best_G = GeneratorChannel(latent_dim=latent_dim, out_channels=3).to(device)
 best_G.load_state_dict(torch.load(os.path.join(SAVE_DIR, "weights", f"gan_{best_version}_generator.pt"), map_location=device))
 best_G.eval()
 print(f"Using generator {best_version} for the latent space exploration")
-
-"""
-###############################################################
-# 6. Implement latent-space interpolation
-###############################################################
-"""
-
-"""
-###############################################################
-## 6.1 Randomly sample latent vectors from the prior N(0, I)
-###############################################################
-"""
 
 ###############################################################
 # Generate novel images from random latent vectors z ~ N(0, I)
@@ -978,12 +863,6 @@ show_grid(samples, nrow=8, title=f"GAN {best_version}: 64 random samples from N(
 #   This might happen because the generator learns more on some examples that fool very well the discriminator, and also
 #   because it's a relatively easy image compared to the others, but it's important to notice that data agumentation can
 #   worsen this imbalance, by providing even more examples.
-
-"""
-###############################################################
-## 6.3 Latent space interpolation
-###############################################################
-"""
 
 ###############################################################
 # Linear interpolation between two latent points
