@@ -19,32 +19,22 @@ To experiment with GANs, we started from the provided GAN architecture (notebook
 
 \begin{table}[htb]
 \centering
+\begin{tblr}{
+  colspec = {X[0.2,c,m]X[c,m]X[c,m]X[c,m]X[c,m]X[c,m]X[c,m]},
+  hlines, vlines,
+  row{1} = {font=\bfseries},
+}
+& Architecture & Epochs & Label Smoothing & Augmentation & Experiment \\
+A & Notebook baseline & 25 & No & No & V1 \\
+\SetCell[r=3]{c} B & \SetCell[r=3]{c} DCGAN kernel $4\times4$, BatchNorm & 25 & No & No & V2 \\
+  & & 50 & No & No & V3 \\
+  & & 50 & Yes (0.9) & No & V4 \\
+C & DCGAN kernel $4\times4$, BatchNorm, depth & 50 & Yes (0.9) & No & V5 \\
+\SetCell[r=2]{c} D & \SetCell[r=2]{c} DCGAN kernel $4\times4$, BatchNorm, channels & 50 & Yes (0.9) & No & V6 \\
+  & & 50 & Yes (0.9) & Yes & V8 \\
+\end{tblr}
 \caption{GAN architectures and experiments (all experiments run in $\approx$ 48-60s on a T4 GPU) (V7 removed).}
 \label{tab:gan_versions}
-\small
-\begin{tabular}{l l c c c c c}
-    \toprule
-    & Architecture & Epochs & Label Smoothing & Agumentation & Experiment \\
-    \toprule
-    
-    A & Notebook baseline
-      & 25 & No & No & V1 \\
-    
-    \multirow{B}
-      & \multirow{DCGAN kernel $4\times4$, BatchNorm}
-      & 25 & No & No & V2 \\
-      & & 50 & No & No & V3 \\
-      & & 50 & Yes (0.9) & No & V4 \\
-    
-    C & DCGAN kernel $4\times4$, BatchNorm, depth
-      & 50 & Yes (0.9) & No & V5 \\
-    
-    \multirow{D}
-      & \multirow{DCGAN kernel $4\times4$, BatchNorm, channels}
-      & 50 & Yes (0.9) & No & V6 \\
-      & & 50 & Yes (0.9) & Yes & V8 \\
-    \bottomrule
-\end{tabular}
 \end{table}
 
 \paragraph{V1 (baseline)} At first, we simply adapted the notebook architecture to our dataset. The training was quite unstable, the losses fluctuated significantly. There were strong signs of mode collapse: even after 25 epochs, the images had nice colors, but no shape, and in the 9 images grid they were nearly identical. Additionally, there was a visible checkerboard pattern. 
