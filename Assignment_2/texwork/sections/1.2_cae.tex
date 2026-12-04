@@ -3,16 +3,9 @@ A convolutional autoencoder (CAE) is a type of neural network that is used for u
 
 After adjusting the provided code of the CAE to work with the butterfly dataset, we trained the model for 25 epochs. The training loss over the epochs is shown in Figure \ref{fig:cae_loss}. After 12 epochs, the loss seems to plateau, indicating that the model has learned the features of the dataset and is no longer improving. The final training loss after 25 epochs is 0.5516.
 
-\begin{figure}[htb]
-\centering	
-\includegraphics[width=0.95\textwidth]{pics/cae_training_loss.png}
-\caption{Training Loss of the Convolutional Autoencoder}
-\label{fig:cae_loss}
-\end{figure}
-
 Comparing the original images with the reconstructed images, as shown in Figure \ref{fig:cae_reconstruction}, we can see that the CAE is able to capture the overall structure and features of the butterfly images, but some details are lost in the reconstruction. This is expected, as the CAE is designed to learn a compressed representation of the data.
 
-\begin{figure}[h] 
+\begin{figure}[bt] 
 \centering 
 \includegraphics[width=0.1\textwidth]{pics/og_epoch25_img1.png} 
 \includegraphics[width=0.1\textwidth]{pics/og_epoch25_img2.png} 

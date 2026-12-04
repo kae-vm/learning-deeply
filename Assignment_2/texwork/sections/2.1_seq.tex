@@ -17,9 +17,19 @@ along with the MNIST image stack and returns it and the following section create
 
 \begin{figure}[hbt]
 \centering
-\includegraphics[width=0.9\textwidth]{pics/task2_xyimg.png}
+\begin{subfigure}{0.60\textwidth}
+\centering
+\includegraphics[width=\textwidth]{pics/task2_xyimg.png}
 \caption{A sample created \texttt{x\_img} and \texttt{y\_img} pair}
 \label{fig:xy_example}
+\end{subfigure}
+\begin{subfigure}{0.30\textwidth}
+\centering
+\includegraphics[width=\textwidth]{pics/task2_generated.png}
+\caption{Generated image from text query}
+\label{fig:generated}
+\end{subfigure}
+\caption{MNIST vs Generated}
 \end{figure}
 
 \item[\texttt{encode\_labels/decode\_labels}] go back and forth from one-hot encoding the text queries or answers, so LSTM can process them.

@@ -219,7 +219,6 @@
       \endverb
     \endentry
   \enddatalist
-  \missing{pytorch_lerp}
 \endrefsection
 \endinput
 

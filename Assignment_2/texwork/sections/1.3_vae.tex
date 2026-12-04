@@ -3,18 +3,28 @@ A variational autoencoder (VAE) is a type of generative model that is used for u
 
 After adjusting the provided code of the VAE to work with the butterfly dataset, we trained the model for 25 epochs because the loss seemed to stabilize. The training loss over the epochs is shown in Figure \ref{fig:vae_loss}. The final training loss after 25 epochs is 7032.8228.
 
-\begin{figure}[htb]
-\centering	
-\includegraphics[width=0.95\textwidth]{pics/vae_training_loss.png}
+\begin{figure}
+\centering
+\begin{subfigure}{0.45\textwidth}
+\centering
+\includegraphics[width=\linewidth]{pics/vae_training_loss.png}
 \caption{Training Loss of the Variational Autoencoder}
 \label{fig:vae_loss}
+\end{subfigure}
+\begin{subfigure}{0.45\textwidth}
+\centering	
+\includegraphics[width=\linewidth]{pics/cae_training_loss.png}
+\caption{Training Loss of the Convolutional Autoencoder}
+\label{fig:cae_loss}
+\end{subfigure}
+\caption{Autoencoder Training Losses}
 \end{figure}
 
 Looking at the generated images shown in Figure \ref{fig:vae_generated}, the model seems to get some general features like shape and color distribution. There are a lot of oranges shown in the middle of each image, and greens for the background. The generated images are rather blurry, because they are based on the resized images. Other than the blurriness, the generated images are heading in the right direction, as they are not just random noise. The model seems to have learned some general features of the butterflies and moths.
 
-\begin{figure}[htb]
+\begin{figure}[hbt]
 \centering	
-\includegraphics[width=0.95\textwidth]{pics/vae_generated_epoch25.png}
+\includegraphics[width=0.95\linewidth]{pics/vae_generated_epoch25.png}
 \caption{Generated Images from the Variational Autoencoder}
 \label{fig:vae_generated}
 \end{figure}
@@ -30,7 +40,7 @@ In addition to the generated images, we wanted to look at some reconstructed ima
 
 The final step in exploring the VAE model is latent space interpolation. The interpolation is done by taking two points in the latent space and generating images for points along the line connecting them, which can be described as follows:
 \begin{equation}
-    z_{interpolated} = (1 - \alpha) * z_1 + \alpha * z_2, {\rm for} \alpha \in [0, 1]
+    z_\text{interpolated} = (1 - \alpha) * z_1 + \alpha * z_2, \ \forall \ \alpha \in [0, 1]
 \end{equation}
 
 Looking at the interpolation, which is shown in Figure \ref{fig:vae_interpolation}, we can see that the image gradually changes in shape and color from the first to the last image. The first image seems to be a butterfly that is brown with black spots, and has a green background. This slowly transitions into a butterfly that has a more light brown and orange coloring, with a darker background. This visualization shows that the model has learned a latent space that is smooth and continuous, which is a desirable property for generative models. It would be interesting to see how detailed the generated images (and thus interpolated images) would be if the model was trained on the original images instead of the resized ones, but as this was not the goal of this assignment, we did not explore this further.

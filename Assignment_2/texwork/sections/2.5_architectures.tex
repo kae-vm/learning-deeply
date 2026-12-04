@@ -2,11 +2,11 @@
 
 Lastly, we stacked two LSTM layers in the encoder (\texttt{num\_layers=2}), keeping the rest of the text-to-text model unchanged (the decoder receives the last hidden state of the top layer). After 30 epochs, both models reached almost perfect test accuracy with the 80/20 split (99.70\% with 1 layer, 99.98\% with 2). The 2-layer model learned more slowly at the beginning (less steep), but eventually reached a higher accuracy. To examine how depth impacts representations learning, we used PCA: we projected the encoder's final hidden states onto their first two principal components (Figure~\ref{fig:multilayer_pca}). The 1-layer context vector is split into two groups, while the top layer of the 2-layer model shows a cleaner and more coherent single curve (its layer-1 representation is less organized). The second layer's representation seems more abstract and closer to the result. 
 
-\begin{figure}[htb]
+\begin{wrapfigure}{r}{0.5\textwidth}
 \centering
-\includegraphics[width=0.9\textwidth]{pics/multilayer_pca.png}
+\includegraphics[width=0.95\linewidth]{pics/multilayer_pca.png}
 \caption{PCA of the encoder's final hidden states (test queries, 80/20 split), colored by the true answer.}
 \label{fig:multilayer_pca}
-\end{figure}
+\end{wrapfigure}
 
 To test generalisation, we trained both models on 50\%, 25\% and 10\% of the queries, and adjusted the epochs proportionally to always have the same number of updates. The 2-layer model had a higher test sequence accuracy for every split (99.67\% vs.\ 92.66\%, 97.87\% vs.\ 95.76\%, 56.45\% vs.\ 47.33\%). It seems like with 10\% of the data both models simply memorised the training set (100\% train accuracy), but the deeper one still generalised better, so the extra parameters did not lead to more overfitting. Overall, depth improved convergence speed and sample efficiency.
