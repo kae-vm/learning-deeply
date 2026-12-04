@@ -1,0 +1,225 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{inkawhich2018dcgan}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3dfa15572a032ea943dceaaba755046b}{%
+           family={Inkawhich},
+           familyi={I\bibinitperiod},
+           given={Nathan},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {PyTorch}%
+      }
+      \strng{namehash}{3dfa15572a032ea943dceaaba755046b}
+      \strng{fullhash}{3dfa15572a032ea943dceaaba755046b}
+      \strng{fullhashraw}{3dfa15572a032ea943dceaaba755046b}
+      \strng{bibnamehash}{3dfa15572a032ea943dceaaba755046b}
+      \strng{authorbibnamehash}{3dfa15572a032ea943dceaaba755046b}
+      \strng{authornamehash}{3dfa15572a032ea943dceaaba755046b}
+      \strng{authorfullhash}{3dfa15572a032ea943dceaaba755046b}
+      \strng{authorfullhashraw}{3dfa15572a032ea943dceaaba755046b}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Created July 31, 2018. Last updated January 19, 2024}
+      \field{title}{DCGAN Tutorial}
+      \field{urlday}{30}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2018}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html
+      \endverb
+      \verb{url}
+      \verb https://docs.pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html
+      \endverb
+    \endentry
+    \entry{odena2016deconvolution}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=a04932af4057bbbbad95d73521f2d22b}{%
+           family={Odena},
+           familyi={O\bibinitperiod},
+           given={Augustus},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1328d3ceef6add8461994fc364c664df}{%
+           family={Dumoulin},
+           familyi={D\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=78be47e08348476a254b1217fd9041ca}{%
+           family={Olah},
+           familyi={O\bibinitperiod},
+           given={Chris},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f7f9b14bf38891984f22c4f684969d16}
+      \strng{fullhash}{f7f9b14bf38891984f22c4f684969d16}
+      \strng{fullhashraw}{f7f9b14bf38891984f22c4f684969d16}
+      \strng{bibnamehash}{f7f9b14bf38891984f22c4f684969d16}
+      \strng{authorbibnamehash}{f7f9b14bf38891984f22c4f684969d16}
+      \strng{authornamehash}{f7f9b14bf38891984f22c4f684969d16}
+      \strng{authorfullhash}{f7f9b14bf38891984f22c4f684969d16}
+      \strng{authorfullhashraw}{f7f9b14bf38891984f22c4f684969d16}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Distill}
+      \field{title}{Deconvolution and Checkerboard Artifacts}
+      \field{year}{2016}
+      \verb{doi}
+      \verb 10.23915/distill.00003
+      \endverb
+      \verb{urlraw}
+      \verb https://distill.pub/2016/deconv-checkerboard/
+      \endverb
+      \verb{url}
+      \verb https://distill.pub/2016/deconv-checkerboard/
+      \endverb
+    \endentry
+    \entry{radford2016dcgan}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=a812c46caad94fc8701be37871f303ba}{%
+           family={Radford},
+           familyi={R\bibinitperiod},
+           given={Alec},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1a5dc3b488533e7e2dff1b6b8568678d}{%
+           family={Metz},
+           familyi={M\bibinitperiod},
+           given={Luke},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8ef51a0906e47d2b4472c4e714ed598f}{%
+           family={Chintala},
+           familyi={C\bibinitperiod},
+           given={Soumith},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{80f91da3a2dc6ab908d1fe31a56ad88c}
+      \strng{fullhash}{80f91da3a2dc6ab908d1fe31a56ad88c}
+      \strng{fullhashraw}{80f91da3a2dc6ab908d1fe31a56ad88c}
+      \strng{bibnamehash}{80f91da3a2dc6ab908d1fe31a56ad88c}
+      \strng{authorbibnamehash}{80f91da3a2dc6ab908d1fe31a56ad88c}
+      \strng{authornamehash}{80f91da3a2dc6ab908d1fe31a56ad88c}
+      \strng{authorfullhash}{80f91da3a2dc6ab908d1fe31a56ad88c}
+      \strng{authorfullhashraw}{80f91da3a2dc6ab908d1fe31a56ad88c}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Conference on Learning Representations (ICLR)}
+      \field{title}{Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks}
+      \field{year}{2016}
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1511.06434
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1511.06434
+      \endverb
+    \endentry
+    \entry{salimans2016improved}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=e6f76e1a4d058df028530916774ad3a7}{%
+           family={Salimans},
+           familyi={S\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5d2585c11210cf1d4512e6e0a03ec315}{%
+           family={Goodfellow},
+           familyi={G\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e9fec85bbce1b087a6ebefe26e73f7bf}{%
+           family={Zaremba},
+           familyi={Z\bibinitperiod},
+           given={Wojciech},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ece7baf9b320c51ead8e24c1c6386dbf}{%
+           family={Cheung},
+           familyi={C\bibinitperiod},
+           given={Vicki},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a812c46caad94fc8701be37871f303ba}{%
+           family={Radford},
+           familyi={R\bibinitperiod},
+           given={Alec},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c6649d02b24225ca4c9012cee6c790de}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xi},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{6e17054b06affd744a3a07dd8e481751}
+      \strng{fullhash}{94aa80cb8b940c824d67773890ce0a03}
+      \strng{fullhashraw}{94aa80cb8b940c824d67773890ce0a03}
+      \strng{bibnamehash}{6e17054b06affd744a3a07dd8e481751}
+      \strng{authorbibnamehash}{6e17054b06affd744a3a07dd8e481751}
+      \strng{authornamehash}{6e17054b06affd744a3a07dd8e481751}
+      \strng{authorfullhash}{94aa80cb8b940c824d67773890ce0a03}
+      \strng{authorfullhashraw}{94aa80cb8b940c824d67773890ce0a03}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Improved Techniques for Training GANs}
+      \field{volume}{29}
+      \field{year}{2016}
+      \field{pages}{2226\bibrangedash 2234}
+      \range{pages}{9}
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1606.03498
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1606.03498
+      \endverb
+    \endentry
+  \enddatalist
+  \missing{pytorch_lerp}
+\endrefsection
+\endinput
+
