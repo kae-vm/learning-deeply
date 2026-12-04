@@ -203,7 +203,7 @@ vae = VAE(in_channels=3, latent_dim=latent_dim, filters=64).to(device)
 optimizer = optim.Adam(vae.parameters(), lr=1e-3)
 
 print("Starting training of Variational Autoencoder (VAE)")
-epochs = 25 # Set to 20+ epochs for full training
+epochs = 25 
 for epoch in range(epochs):
     vae.train()
     total_loss = 0.0
@@ -225,12 +225,14 @@ for epoch in range(epochs):
     with torch.no_grad():
         latent_vectors = torch.randn(9, latent_dim).to(device)
         generated_images = vae.decoder(latent_vectors)
-        # grid_plot(generated_images, epoch+1, name='VAE generated images (randomly sampled)', n=3, save=False)
-        save_image(
-            generated_images,
-            f"texwork/pics/vae_generated_epoch{epoch+1}.png",
-            nrow=3
-        )
+        grid_plot(generated_images, epoch+1, name='VAE generated images (randomly sampled)', n=3, save=False)
+
+        if epoch == epochs - 1:
+            save_image(
+                generated_images,
+                f"texwork/pics/vae_generated_epoch{epoch+1}.png",
+                nrow=3
+            )
 
 with torch.no_grad():
     # first 9 images from the test set
