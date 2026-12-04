@@ -1,1 +1,19 @@
 \subsection{Generalisation vs. Memorisation}
+Building on the previous section, we can now analyze how well the model performs on unseen data. The recommended 30 epochs will be used to train the model on different train/test splits, and the test accuracy (measured in character accuracy and sequence accuracy) will be recorded. The model will be trained on a subset of the data, and then tested on the remaining data to evaluate its generalization capabilities. The following train/test splits are used: 50/50, 25/75, and 10/90. 
+
+After running the 3 models, a couple of observations can be made. The test accuracy worsens as the proportion of train data gets smaller. The effect of a smaller train set is very visible in the test sequence accuracy, which drops from 97.59\% under the 50/50 split to 6.37\% under the 10/90 split, measured at epoch 30. The test character accuracy drops from 99.17\% to 59.19\%, respectively. So, the test character accuracy drops too, but not as steeply as the sequence accuracy. Looking at the sample predictions for the 3 splits, the 50/50 split predicts all 10 correctly. At the 25/75 split, the predictions are close to the true outputs, usually getting 2 out of 3 characters correctly. This pattern is seen in the 10/90 split too, although it definitely performs worse there. 
+
+Furthermore, the different failure modes of the model can be observed. We decided to make graphs for the 30th epoch of all 3 splits, as shown in Figure \ref{fig:gen3splits}, where the mistakes for each of the digit places are shown (hundreds, tens, and units).
+
+\begin{figure}[h] 
+\centering 
+\includegraphics[width=0.30\textwidth]{pics/failure_modes_50_50.png} 
+\includegraphics[width=0.30\textwidth]{pics/failure_modes_25_75.png} 
+\includegraphics[width=0.30\textwidth]{pics/failure_modes_10_90.png} 
+\caption{Different failure models for the 3 splits, measured at epoch 30. The leftmost graph is for the 50/50 split, the middle graph is for the 25/75 split, and the rightmost graph is for the 10/90 split.} 
+\label{fig:gen3splits}
+\end{figure}
+
+Some more about the 3 graphs.
+
+Also, the model seems to get confused when two digits add up to >10.

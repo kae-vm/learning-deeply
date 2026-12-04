@@ -29,4 +29,4 @@ The text-to-text RNN is designed to take in a \(5\)-length input, and return a \
 
 This context vector is then reshaped and fed three times into the decoder, which produces a sequence of hidden states. The linear layer creates a logit for each vocabulary item, from which a prediction can be obtained using \texttt{argmax}.
 
-While training this model, it was taking many epochs to reach a test accuracy of 90+\%, so I increased the learning rate to \(3 \times 10^{-3}\). As this would make the performance unstable, I added a plateauing factor after some growth stabilises. A test accuracy of 96.15\% was achieved after 30 epochs.
+While training this model, it was taking many epochs to reach a test accuracy of 90+\%, so we increased the learning rate to \(3 \times 10^{-3}\). As this would make the performance unstable, we added a plateauing factor after some growth stabilises. A test accuracy of 96.15\% was achieved after 30 epochs.
