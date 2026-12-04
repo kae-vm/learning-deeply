@@ -1,7 +1,5 @@
 \subsection{Generative Adversarial Network}
 
-\subsection{Generative Adversarial Network}
-
 A Generative Adversarial Network (GAN) is an unsupervised technique that aims at generating new samples that should be indistinguishable from the training examples. It consists of two neural networks: a generator ($G$), that tries to generate new samples by mapping random latent vectors $z \sim \mathcal{N}(0,I)$, $z \in $ ${\mathbb{R}}^{256}$, to synthetic images $G(z)$; and a discriminator ($D$) that tries to correctly classify the real and generated images. This architecture is called "adversarial" because the networks have competing tasks: the discriminator learns to distinguish real (1) from generated (0) images, while the generator tries to fool the discriminator into classifying its generated images as real (1). Both networks are trained alternately using binary cross-entropy (BCE) losses; together they play the "minimax" game, where $D$ maximises and $G$ minimises the same objective:
 \begin{equation}
 \min_G \max_D \; V(D,G) =
@@ -73,8 +71,8 @@ To experiment with GANs, we started from the provided GAN architecture (notebook
 
 \begin{figure}[htb]
 \centering
-    \includegraphics[width=0.38\textwidth]{gan_v8_latent_random_samples.png}
-    \includegraphics[width=0.55\textwidth]{gan_v8_latent_interpolation.png}
+    \includegraphics[width=0.38\textwidth]{pics/gan_v8_latent_random_samples.png}
+    \includegraphics[width=0.55\textwidth]{pics/gan_v8_latent_interpolation.png}
     \caption{Final model V8. Left: generated images from 64 random latent vectors. Right: linear interpolation between 4 random pairs, $\alpha$ from 0 (left) to 1 (right) in 10 steps.}
 \label{fig:gan_latent}
 \end{figure}
@@ -86,8 +84,8 @@ To experiment with GANs, we started from the provided GAN architecture (notebook
 
 \begin{figure}[htb]
 \centering
-    \includegraphics[width=0.48\textwidth]{gan_v8_training_loss.png}
-    \includegraphics[width=0.48\textwidth]{gan_v8_discriminator_outputs.png}
+    \includegraphics[width=0.48\textwidth]{pics/gan_v8_training_loss.png}
+    \includegraphics[width=0.48\textwidth]{pics/gan_v8_discriminator_outputs.png}
     \caption{Final model V8. Left: generator's and discriminator's loss over the epochs. Right: discriminator's outputs $(D(x))$ and $D(G(z))$ path over the epochs.}
 \label{fig:loss_v8}
 \end{figure}
