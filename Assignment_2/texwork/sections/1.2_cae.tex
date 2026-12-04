@@ -1,10 +1,38 @@
 \subsection{Convolutional Autoencoder}
+A convolutional autoencoder (CAE) is a type of neural network that is used for unsupervised learning tasks, such as image reconstruction and feature extraction. It consists of an encoder and a decoder, where the encoder compresses the input data into a lower-dimensional representation, and the decoder reconstructs the original data from this representation. Ideally, the CAE learns to capture the most important features of the input data while discarding noise and irrelevant information.
 
-After adjusting the provided code of the convolutional autoencoder to work with the butterfly dataset, we trained the model for 25 epochs. The training loss over the epochs is shown in Figure \ref{fig:cae_loss}. After 12 epochs, the loss seems to plateau, indicating that the model has learned the features of the dataset and is no longer improving. The final training loss after 25 epochs is 0.5516.
+After adjusting the provided code of the CAE to work with the butterfly dataset, we trained the model for 25 epochs. The training loss over the epochs is shown in Figure \ref{fig:cae_loss}. After 12 epochs, the loss seems to plateau, indicating that the model has learned the features of the dataset and is no longer improving. The final training loss after 25 epochs is 0.5516.
 
 \begin{figure}[htb]
 \centering	
 \includegraphics[width=0.95\textwidth]{pics/cae_training_loss.png}
 \caption{Training Loss of the Convolutional Autoencoder}
 \label{fig:cae_loss}
+\end{figure}
+
+Comparing the original images with the reconstructed images, as shown in Figure \ref{fig:cae_reconstruction}, we can see that the CAE is able to capture the overall structure and features of the butterfly images, but some details are lost in the reconstruction. This is expected, as the CAE is designed to learn a compressed representation of the data.
+
+\begin{figure}[h] 
+\centering 
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img1.png} 
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img2.png} 
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img3.png}
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img4.png}
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img5.png}
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img6.png}
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img7.png}
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img8.png}
+\includegraphics[width=0.1\textwidth]{pics/og_epoch25_img9.png}
+\vspace{2mm}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img1.png}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img2.png}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img3.png}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img4.png}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img5.png}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img6.png}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img7.png}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img8.png}
+\includegraphics[width=0.1\textwidth]{pics/recon_epoch25_img9.png}
+\caption{Original images (top) and reconstructed images (bottom) from the CAE after 25 epochs of training.} 
+\label{fig:cae_reconstruction} 
 \end{figure}
