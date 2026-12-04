@@ -9,7 +9,7 @@ After adjusting the provided code of the variational autoencoder to work with th
 \label{fig:vae_loss}
 \end{figure}
 
-Something about the generated images shown in Figure \ref{fig:vae_generated} and how they compare to the original images. 
+Looking at the generated images shown in Figure \ref{fig:vae_generated}, the model seems to get some general features like shape and color distribution. There are a lot of oranges shown in the middle of each image, and greens for the background. The generated images are rather blurry, because they are based on the resized images. Other than the blurriness, the generated images are heading in the right direction, as they are not just random noise. The model seems to have learned some general features of the butterflies and moths, but it is not able to generate very realistic images yet. 
 
 \begin{figure}[htb]
 \centering	
@@ -18,7 +18,7 @@ Something about the generated images shown in Figure \ref{fig:vae_generated} and
 \label{fig:vae_generated}
 \end{figure}
 
-Also, something about the reconstructed images and how they compare to the original images, as shown in Figure \ref{fig:vae_reconstructed}. Also, something about the latent space and how it can be used for generating new images.
+In addition to the generated images, we wanted to look at some reconstructed images too. In Figure \ref{fig:vae_reconstructed}, 9 reconstructed images are shown, where the top row shows the original images and the bottom row shows the reconstructed images. The model seems to have learned some general features of the butterflies and moths, but it is not able to reconstruct very realistic images yet. This is in line with the generated images we saw previously.
 
 \begin{figure}[htb]
 \centering	
@@ -27,4 +27,16 @@ Also, something about the reconstructed images and how they compare to the origi
 \label{fig:vae_reconstructed}
 \end{figure}
 
+The final step in exploring the VAE model is latent space interpolation, which is shown in Figure \ref{fig:vae_interpolation}. The interpolation is done by taking two points in the latent space and generating images for points along the line connecting them, which can be described as follows:
+\begin{equation}
+    z_{interpolated} = (1 - \alpha) * z_1 + \alpha * z_2, {\rm for} \alpha \in [0, 1]
+\end{equation}
 
+\begin{figure}[htb]
+\centering	
+\includegraphics[width=0.95\textwidth]{pics/cae_training_loss.png}
+\caption{Latent space interpolation from the Variational Autoencoder}
+\label{fig:vae_interpolation}
+\end{figure}
+
+Looking at the interpolation, we can see that the model ...

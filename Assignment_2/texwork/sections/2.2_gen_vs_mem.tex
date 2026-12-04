@@ -14,6 +14,6 @@ Furthermore, the different failure modes of the model can be observed. We decide
 \label{fig:gen3splits}
 \end{figure}
 
-Some more about the 3 graphs.
+Looking at the 3 graphs, the following can be noted. The 50/50 split has few mistakes, most of them being in the tens place. There are some in the hundreds, and very few in the digits place. As expected, the 25/75 and 10/90 splits have increasing failure rates. In addition, the 25/75 split and 10/90 split have a somewhat similar pattern except for the digits place, where both splits have a lot of mistakes, approaching the bar of the tens place. This can be explained by the fact that the model has seen fewer examples of the digits place (because it is a rarer case and the train set is smaller), and therefore has a harder time predicting it correctly. 
 
-Also, the model seems to get confused when two digits add up to >10.
+Although we named the places as hundreds, tens, and digits, this is not entirely accurate. The first place can be either a negative sign, a hundred, or tens. The second place can be either a tens or a digit, and the third place can be either a digit or a blank space. It makes sense that the model has a hard time predicting the second and third places, as they deal more with digits that add up to more than 9 which affect 2 out of the 3 places. The first place is less affected by this.

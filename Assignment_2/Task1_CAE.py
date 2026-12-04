@@ -1,39 +1,7 @@
-# Task 1 part 1 will contain the following:
-    # 1.1 Dataset Selection & Preprocessing
-        # x Find and justify a suitable image dataset.
-        # x Download and prepare the dataset.
-        # x Resize/crop all images to 64×64×3.
-        # Adapt dataloaders and preprocessing pipeline.
-        # Document dataset characteristics for the report.
-
-    # 1.2 Variational Autoencoder (VAE)
-        # Study the VAE implementation.
-        # Retrain the VAE on the chosen dataset.
-        # Experiment with architecture changes if necessary.
-        # Generate random samples from the latent space.
-        # Perform latent space interpolation.
-        # Document the VAE loss function and behavior.
-
-# Task 1 part 2 will contain the following:
-    # 1.3 Generative Adversarial Network (GAN)
-        # Study the GAN implementation.
-        # Retrain the GAN on the chosen dataset.
-        # Experiment with architecture changes if necessary.
-        # Generate synthetic samples from the generator.
-        # Analyze training stability and convergence behavior.
-        # Document GAN losses and training dynamics.
-
-    # 1.4 Model Comparison & Report
-        # Compare CAE, VAE, and GAN.
-        # Discuss: Working principles, Loss functions, Training stability, Sample quality. 
-        # Create figures for the report.
-        # Write the comparison section.
-
 ###############################################################
 # Importing necessary libraries
 ###############################################################
 import os
-from tqdm import tqdm
 import numpy as np
 import matplotlib.pyplot as plt
 import kagglehub
@@ -209,7 +177,7 @@ optimizer = optim.Adam(cae.parameters(), lr=1e-3)
 criterion = nn.BCELoss()
 
 # Training the Convolutional Autoencoder to reconstruct images
-epochs = 25 # Increase to 20-50 epochs when training fully
+epochs = 25 
 print("Starting training of Convolutional Autoencoder (CAE)")
 for epoch in range(epochs):
     cae.train()

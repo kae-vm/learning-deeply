@@ -14,7 +14,6 @@ from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 from torchvision.utils import save_image
 
-
 ###############################################################
 # Getting the data
 ###############################################################
@@ -234,15 +233,13 @@ for epoch in range(epochs):
         )
 
 with torch.no_grad():
-    # eerste 9 afbeeldingen uit je dataset
+    # first 9 images from the test set
     originals = torch.stack(
         [test[i][0] for i in range(9)]
     ).to(device)
 
-    # reconstructies maken
+    # make reconstructions
     reconstructed, _, _ = vae(originals)
-
-    # boven: origineel, onder: reconstructie
     comparison = torch.cat(
         [originals, reconstructed],
         dim=0
@@ -274,3 +271,24 @@ plt.savefig(
 )
 
 plt.show()
+
+with torch.no_grad():
+    z1 = torch.randn(1, latent_dim).to(device)
+    z2 = torch.randn(1, latent_dim).to(device)
+
+    alphas = torch.linspace(0, 1, 10).to(device)
+
+    images = []
+
+    for alpha in alphas:
+        z = (1 - alpha) * z1 + alpha * z2
+        img = vae.decoder(z)
+        images.append(img.squeeze(0))
+
+    interpolation_images = torch.stack(images)
+
+    save_image(
+        interpolation_images,
+        "texwork/pics/vae_latent_interpolation.png",
+        nrow=10
+    )
