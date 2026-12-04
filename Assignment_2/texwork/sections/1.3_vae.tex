@@ -1,6 +1,7 @@
 \subsection{Variational Autoencoder}
+A variational autoencoder (VAE) is a type of generative model that is used for unsupervised learning tasks, such as image generation and representation learning. It consists of an encoder and a decoder, similar to the CAE we saw earlier. However, instead of mapping an input to a single point in the latent space, the encoder learns the parameters of a probability distribution (usually a Gaussian) in the latent space. A latent vector is then sampled from this distribution using the reparameterization trick, which allows the sampling process to be differentiable during training. The decoder then takes this sampled latent vector and reconstructs the input data. The model is optimized using a combination of reconstruction loss annd a Kullback-Leibler (KL) divergence term, which helps the learned latent distribution stay close to the prior distribution (which is a standard normal distribution $N(0, I))$. This probabilistic approach allows the VAE to learn a continuous and structured latent space, which can be useful for generating new samples that are similar to the training data.
 
-After adjusting the provided code of the variational autoencoder to work with the butterfly dataset, we trained the model for 25 epochs. The training loss over the epochs is shown in Figure \ref{fig:vae_loss}. The final training loss after 25 epochs is 7032.8228.
+After adjusting the provided code of the VAE to work with the butterfly dataset, we trained the model for 25 epochs because the loss seemed to stabilize. The training loss over the epochs is shown in Figure \ref{fig:vae_loss}. The final training loss after 25 epochs is 7032.8228.
 
 \begin{figure}[htb]
 \centering	
